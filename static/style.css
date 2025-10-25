@@ -1,0 +1,194 @@
+/* --- Import Google Font (Thêm font Montserrat cho tiêu đề) --- */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;700&display=swap');
+
+/* --- Bảng màu (Palette) mới --- */
+:root {
+  --mau-chinh: #2c3e50;     /* Xanh Navy đậm (cho header, footer) */
+  --mau-phu: #34495e;       /* Xanh Navy nhạt (cho menu) */
+  --mau-nhan: #1abc9c;      /* Xanh Ngọc (cho link active, nút bấm) */
+  --mau-chu-sang: #ffffff; /* Chữ trắng */
+  --mau-nen: #f4f6f7;       /* Nền xám rất nhạt (thay cho ảnh) */
+  --mau-chu-toi: #333;    /* Chữ đen (cho nội dung) */
+}
+
+/* --- Thiết lập chung --- */
+body {
+  background-color: var(--mau-nen); /* Nền xám nhạt */
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  color: var(--mau-chu-toi);
+  line-height: 1.6; /* Tăng khoảng cách dòng cho dễ đọc */
+}
+
+/* --- Header & Menu --- */
+header {
+  background-color: var(--mau-chinh);
+  color: var(--mau-chu-sang);
+  padding: 10px 0;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  /* Tạo đường viền mảnh bên dưới */
+  border-bottom: 3px solid var(--mau-nhan); 
+}
+
+header h1 {
+  font-family: 'Montserrat', sans-serif; /* Font mới cho tiêu đề */
+  text-align: center;
+  margin: 20px 0;
+  font-size: 2.5em; /* To hơn một chút */
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.menu {
+  background-color: var(--mau-phu);
+  text-align: center;
+}
+
+.menu ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  display: inline-block;
+}
+
+.menu li {
+  float: left;
+}
+
+.menu li a {
+  display: block;
+  color: var(--mau-chu-sang);
+  padding: 16px 22px; /* Tăng padding cho thoáng */
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.95em;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.menu li a:hover {
+  background-color: var(--mau-nhan); /* Khi hover */
+  color: var(--mau-chu-sang);
+}
+
+/* Lớp "action" của bạn (trang hiện tại) */
+.menu li a.action {
+  background-color: var(--mau-nhan); /* Màu xanh ngọc */
+  color: var(--mau-chu-sang);
+}
+
+/* --- Khung chứa nội dung chính --- */
+.page-content {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 30px 40px; /* Tăng padding */
+  background-color: #ffffff; /* Nền trắng tinh */
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07); /* Bóng đổ nhẹ hơn */
+}
+
+/* --- Trang Album Ảnh (.anh) --- */
+.anh {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px; /* Tăng khoảng cách */
+  padding: 20px 0;
+}
+
+.anh-item {
+  flex-basis: 320px; /* Tăng kích thước cơ bản */
+  flex-grow: 1;
+  max-width: 380px;
+
+  border: 1px solid #eee; /* Đường viền nhạt hơn */
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); /* Bóng đổ rất nhẹ */
+  background-color: #fff;
+  margin: 0;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s; /* Thêm hiệu ứng cho shadow */
+}
+
+.anh-item:hover {
+  transform: translateY(-5px); /* Hiệu ứng nhấc lên */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); /* Bóng đổ rõ hơn */
+}
+
+.anh-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.anh-item figcaption {
+  padding: 15px;
+  text-align: center;
+  font-style: italic;
+  color: #555;
+  font-size: 0.9em;
+  background-color: #fafafa; /* Nền cho chú thích */
+  border-top: 1px solid #eee;
+}
+
+/* --- Trang liên hệ --- */
+.contact-form {
+  max-width: 700px; /* Rộng hơn chút */
+  margin: 0 auto;
+}
+.form-group {
+  margin-bottom: 20px;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 8px; /* Tăng khoảng cách */
+  font-weight: bold;
+  color: #555;
+}
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px; /* Tăng padding */
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-family: 'Roboto', sans-serif; /* Đồng bộ font */
+  font-size: 1em;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+/* Hiệu ứng khi focus vào ô input */
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--mau-nhan);
+  box-shadow: 0 0 5px rgba(26, 188, 156, 0.3);
+  outline: none; /* Bỏ viền xanh mặc định */
+}
+
+.form-group textarea {
+  height: 150px;
+  resize: vertical;
+}
+.form-button {
+  background-color: var(--mau-nhan); /* Dùng màu nhấn */
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1.1em;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+.form-button:hover {
+  background-color: #16a085; /* Màu xanh ngọc đậm hơn */
+}
+
+/* --- Chân trang (Footer) --- */
+footer {
+  text-align: center;
+  padding: 30px;
+  margin-top: 40px;
+  background-color: var(--mau-chinh);
+  color: #bdc3c7; /* Màu xám nhạt (trên nền xanh) */
+  font-size: 0.9em;
+}
